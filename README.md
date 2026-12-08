@@ -1,64 +1,48 @@
-# SOC Incident Case 002 — Brute Force & Privilege Abuse (Elastic SIEM)
+# SOC Incident Case 002 — Authentication Failures & Privilege-Related Activity
 
-## Scenario Overview
-This project simulates a real-world SOC investigation involving brute-force authentication attempts followed by insider-style privilege abuse on a Windows endpoint.
+## Project status
 
-An attacker generates multiple failed logon attempts, eventually authenticates successfully, escalates privileges by modifying group memberships, performs privileged actions, and later attempts cleanup by removing accounts and privileges.
+<badge>In progress</badge>
 
-All activity is detected, triaged, and investigated using Elastic Security (SIEM) with Windows Security logs and Sysmon telemetry.
+This is a controlled Windows-lab project intended to practice SOC investigation workflows using Windows Security events and SIEM concepts. The scenario focuses on repeated authentication failures, a subsequent successful logon, and changes involving privileged group membership.
 
----
+**Important:** The stages below describe the planned/simulated scenario and relevant telemetry. They should not be interpreted as proof that every event was generated, ingested, detected, or investigated successfully.
 
-## Incident Stages
+## Investigation objectives
 
-### Stage 1 — Brute Force Authentication
-- Repeated failed logon attempts observed
-- Successful logon after multiple failures
+- Identify patterns of failed and successful authentication.
+- Review account and group-membership changes.
+- Correlate relevant Windows Security events into a timeline.
+- Develop and validate detection logic.
+- Document triage decisions, evidence, impact, and recommended response.
 
-**Key Event IDs**
-- 4625 — Failed logon
-- 4624 — Successful logon
+## Relevant Windows event references
 
----
+| Event ID | Meaning | Investigation context |
+|---|---|---|
+| 4625 | Failed logon | Review source, target account, logon type, and frequency |
+| 4624 | Successful logon | Correlate with preceding failures and expected user activity |
+| 4732 | Member added to a security-enabled local group | Confirm group, account, actor, and authorization |
+| 4672 | Special privileges assigned to a new logon | Correlate with account and logon session; not malicious by itself |
+| 4733 | Member removed from a security-enabled local group | Establish whether the change was authorized |
+| 4726 | User account deleted | Confirm actor, target account, and change approval |
 
-### Stage 2 — Privilege Escalation / Insider Abuse
-- User added to privileged groups
-- Special privileges assigned to the session
-- Privileged operations executed
+Event availability and interpretation depend on audit policy and the actual collected records.
 
-**Key Event IDs**
-- 4732 — User added to local Administrators group
-- 4672 — Special privileges assigned to logon
-- 4673 — Privileged service called
+## Current validation checklist
 
----
+- [ ] Generate the scenario in an isolated lab.
+- [ ] Confirm required audit policies are enabled.
+- [ ] Verify the relevant events exist in Windows Event Viewer.
+- [ ] Confirm telemetry reaches the SIEM.
+- [ ] Build and test detections against observed data.
+- [ ] Complete alert triage and an evidence-backed incident timeline.
+- [ ] Document false-positive considerations and response recommendations.
 
-### Stage 3 — Cleanup / Defense Evasion
-- Privileged access removed
-- User accounts deleted
+## Lab safety
 
-**Key Event IDs**
-- 4733 — User removed from privileged group
-- 4726 — User account deleted
+All testing is intended for systems the author owns or is explicitly authorized to assess. Do not use this scenario against third-party systems.
 
----
+## Evidence and reporting
 
-## Lab Environment
-- Windows 10 (Victim / Telemetry)
-- Elastic Stack (Elasticsearch + Kibana)
-- Sysmon + Windows Security logs
-- Controlled attack simulation
-
----
-
-## Objectives
-- Generate realistic Windows security telemetry
-- Build SOC-relevant detection rules
-- Perform alert triage and timeline reconstruction
-- Produce investigation-ready documentation and reporting
-
----
-
-## Status
-🟡 In progress — telemetry generation and detection engineering
-
+Add sanitized screenshots, event record references, detection results, and investigation notes only after collecting and verifying them. Do not present planned activity as completed testing.
