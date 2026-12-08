@@ -2,7 +2,7 @@
 
 ## Project status
 
-<badge>In progress</badge>
+**Status: In progress**
 
 This is a controlled Windows-lab project intended to practice SOC investigation workflows using Windows Security events and SIEM concepts. The scenario focuses on repeated authentication failures, a subsequent successful logon, and changes involving privileged group membership.
 
